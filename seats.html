@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Seats | CineShow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Cine<span>Show</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinemas.html">Cinemas</a></li>
+        <li><a href="my-bookings.html">My Bookings</a></li>
+        <li><a href="admin.html" id="adminLink" style="display:none;">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <select id="citySelect" class="city-select" title="Select your city"></select>
+        <span id="userGreeting"></span>
+        <a href="login.html" id="loginLink" class="btn btn-small btn-outline">Login</a>
+        <a href="#" id="logoutLink" class="btn btn-small btn-outline" onclick="logoutUser()" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+
+      <h2 class="section-title" id="showInfoTitle">Select Your Seats</h2>
+
+      <div class="selected-movie-strip" id="seatMovieStrip"></div>
+
+      <div class="category-price-list" id="categoryPrices"></div>
+
+      <div class="screen-wrap">
+        <div class="screen-curve"></div>
+        <div class="screen-label">SCREEN THIS SIDE</div>
+      </div>
+
+      <div class="seat-map" id="seatMap"></div>
+
+      <div class="seat-legend">
+        <div class="legend-item"><span class="legend-box" style="background-color:#e4e7eb;"></span> Available</div>
+        <div class="legend-item"><span class="legend-box" style="background-color:#e50914;"></span> Selected</div>
+        <div class="legend-item"><span class="legend-box" style="background-color:#9a9a9a;"></span> Booked</div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Selected Seats</span>
+          <span id="selectedSeatsText">None</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="seatTotalPrice">₹0</span>
+        </div>
+        <button class="btn btn-block mt-20" id="proceedBtn" disabled>
+          Proceed to Payment
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>CineShow</h4>
+        <p>Book movie tickets online in Mathura, Agra, Delhi NCR and Noida. Pick a city, choose a movie, select your seats and enjoy the show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinemas.html">Cinemas</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CineShow. College mini project - made for learning purposes.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/seats.js"></script>
+</body>
+</html>
