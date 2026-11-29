@@ -1,7 +1,9 @@
-# CineShow
+# CineShow — Movie, Web Series, Drama, Anime & Show Booking System
 
-A movie ticket booking and cinema management platform built as a front-end academic
-project, using only **HTML5** and **CSS3** — no JavaScript, no frameworks, no backend.
+A full ticket-booking platform for films, web series, dramas, anime and shows, built on
+**HTML, CSS, JavaScript, jQuery + AJAX, and a JSON Server REST backend** — every add, edit
+and delete anywhere in the app is a real HTTP request against a live database file (`db.json`),
+nothing is faked with hardcoded arrays or localStorage standing in for a backend.
 
 **Live Demo:** [Website](https://fullstack-miniproject.vercel.app/index.html)
 
@@ -11,79 +13,117 @@ project, using only **HTML5** and **CSS3** — no JavaScript, no frameworks, no 
 
 ## Overview
 
-CineShow replicates the core user journey of a real ticket-booking platform: browse
-movies, view details, pick a cinema and showtime, select seats, add snacks, pay, and
-receive a confirmed e-ticket — plus a staff-facing admin dashboard. All data is
-static; the goal is a clean, fully client-side demonstration of HTML/CSS fundamentals.
+CineShow replicates a complete cinema-booking journey end to end: discover a title → pick a
+city, cinema and showtime → select seats on a realistic seat map → add snacks → pay → get a
+printable ticket. It also ships a full 9-tab admin panel for managing movies, theatres,
+cities, shows, snacks, users and bookings.
 
-## Features
+## Objectives
 
-- Responsive multi-page layout with a shared design system (CSS custom properties)
-- Movie catalog with language, genre, and format filters
-- Genuinely clickable seat map — built with `checkbox` + `:checked`, no JavaScript
-- Payment method tabs using the `:has()` selector
-- Real form-based checkout → payment → confirmation flow
-- Cinema directory, showtimes, offers, login, and an admin dashboard
-- Zero inline styles and zero comments — every style lives in one stylesheet
+- Model the full theatre-booking domain: cities → theatres → shows → seats → bookings, with
+  correct foreign-key relationships
+- Prevent double-booking by re-checking seat availability against the server at the moment
+  of payment
+- Give admins real content-management power without a database GUI
+- Keep every form honestly validated (regex) and sensitive fields (passwords, card numbers,
+  CVV) handled the way a production system would at least gesture toward
+
+## Goals
+
+- A working, demoable booking flow for all nine catalog titles
+- A database any teacher/reviewer can open directly (`db.json`) and watch change in real time
+- A codebase split cleanly enough that a team can each own a complete vertical slice
+
+---
 
 ## Tech Stack
 
-HTML5 · CSS3 (Flexbox, Grid, custom properties, `:checked`, `:has()`) · SVG assets
+| Layer | Technology |
+|---|---|
+| Markup & styling | HTML5, CSS3 (Flexbox + Grid) |
+| Client logic | JavaScript + jQuery (`$.ajax`) |
+| Backend | JSON Server — turns `db.json` into a full REST API |
+| Validation | Regular Expressions (`js/validation.js`) |
+| Assets | Original SVG artwork (posters, cinema photos, snack icons) |
 
-## Project Structure
+No build step, no bundler, no framework — `npm install && npm start` serves the static site
+and the API from the same origin.
 
-```
-index.html            Home
-movies.html            Movie catalog + filters
-movie-details.html     Synopsis, cast, trailer, reviews
-cinemas.html           Cinema directory
-cinema-details.html    Showtimes by cinema
-offers.html            Deals & coupons
-booking.html           Movie / cinema / date / showtime selection
-seats.html             Seat map (CSS-only interactivity)
-checkout.html          Order summary + snacks
-payment.html           Payment method + demo form
-success.html           E-ticket confirmation
-login.html             Sign in / sign up (UI only)
-admin.html             Cinema staff dashboard
-css/style.css          Shared stylesheet
-images/                Poster & cinema artwork (local SVGs)
-```
+---
 
-## Team & Branches
+## System Architecture
 
-| Member | Branch | Owns |
-|---|---|---|
-| Sandesh | `feature/home-admin` | Home, Admin, `style.css`, `images/` |
-| Ravi Kumar | `feature/booking-seats` | Cinema Details, Movie Details, Booking, Seats |
-| Rohit | `feature/catalog-offers` | Movies, Cinemas, Offers |
-| Rohit Kumar | `feature/checkout-payment` | Checkout, Payment, Success, Login |
-
-`style.css` is owned solely by Sandesh — everyone else adds a new, clearly named
-class rather than inline styles.
-
-## Workflow
-
-`main` → `dev` → your feature branch. Work on your branch, open a PR into `dev`,
-get it reviewed, and merge. Once everything is verified together on `dev`, one final
-PR merges `dev` into `main`.
-
-```bash
-git switch dev && git pull origin dev
-git switch feature/<your-branch> && git merge dev
-# ...make changes...
-git add . && git commit -m "message" && git push origin feature/<your-branch>
+```mermaid
+flowchart LR
+    A["Frontend<br/>14 HTML pages + jQuery"] -- "$.ajax (CRUD)" --> B["JSON Server<br/>REST API on :3000"]
+    B -- "JSON response" --> A
+    B -- "reads & writes" --> C["db.json<br/>file on disk"]
+    C -- "stored data" --> B
 ```
 
-Open a Pull Request with base `dev`, compare your branch. Never push to `main` directly.
+---
 
-## Run Locally
+## Project Folder Structure
 
-No build step required — open any `.html` file directly in a browser, or use VS
-Code's Live Server for auto-reload while editing.
+```
+cineshow/
+├─ index.html              Home — all 9 titles in a card grid
+├─ movies.html             Full catalog — search, genre + category filters
+├─ movie-details.html      Poster, cast, director, availability, Book Now
+├─ cinemas.html            City-wise cinema list with photos
+├─ booking.html            Dates → cinemas → showtimes for the chosen movie
+├─ seats.html              Seat map (rows A–H, aisle, 3 price tiers, 8-seat cap)
+├─ payment.html            Snacks + UPI/Card/Net Banking with validation
+├─ success.html            Ticket confirmation + Print Ticket
+├─ my-bookings.html        Booking history, cancel (up to 2h before showtime)
+├─ profile.html            Account details, change password
+├─ login.html / signup.html  Validated auth, duplicate email/phone blocked
+├─ forgot-password.html    Reset via email + phone verification
+├─ admin.html              9-tab admin panel
+│
+├─ package.json            "npm start" → json-server --watch db.json --static . --port 3000
+├─ db.json                 THE DATABASE — every collection JSON Server serves
+├─ README.md
+│
+├─ css/
+│  └─ style.css            Sectioned by page/feature
+│
+├─ images/                 Original SVGs — posters, cinema photos, snack icons
+│
+└─ js/
+   ├─ data.js               REST wrapper — getMovies(), saveBookings(), syncCollection()
+   ├─ validation.js         Every regex used across the site
+   ├─ common.js             Navbar, login state, city selector, cancel helpers
+   ├─ admin.js              CRUD + dashboard + database viewer (9 tabs)
+   └─ one file per page: index, movies, movie-details, cinemas, booking,
+      seats, payment, success, my-bookings, profile, login, signup,
+      forgot-password
+```
 
-## Notes
+---
 
-This is a front-end-only demo: prices, totals, and the booking ID are static example
-values, and the "Pay Now" and seat-selection interactivity are achieved purely with
-CSS (`:checked`, `:has()`), not JavaScript.
+## Workflow Diagrams
+
+### Customer Workflow
+
+```mermaid
+flowchart LR
+    Home --> Details["Movie Details"]
+    Details --> Booking
+    Booking -- "login check" --> Seats
+    Seats -- "seats locked" --> Payment
+    Payment --> Success
+    Success --> Bookings["My Bookings"]
+```
+
+### Booking Transaction (Data Flow)
+
+```mermaid
+flowchart LR
+    A["Pick seats"] --> B["Review order & pay"]
+    B --> C{"Seats still free?"}
+    C -- "yes" --> D["POST /bookings"]
+    D -- "both requests succeed" --> E["PUT /shows/:id"]
+    C -- "no" --> F["Seats already taken"]
+    F -- "user picks another seat" --> A
+```
