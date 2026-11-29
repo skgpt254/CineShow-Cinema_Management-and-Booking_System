@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel | CineShow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Cine<span>Show</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinemas.html">Cinemas</a></li>
+        <li><a href="my-bookings.html">My Bookings</a></li>
+        <li><a href="admin.html" id="adminLink" class="active" style="display:none;">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <span id="userGreeting"></span>
+        <a href="login.html" id="loginLink" class="btn btn-small btn-outline">Login</a>
+        <a href="#" id="logoutLink" class="btn btn-small btn-outline" onclick="logoutUser()" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 class="section-title">Admin Panel</h2>
+        <button class="btn btn-outline btn-small" id="resetDataBtn">Reset Demo Data</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="dashboard">Dashboard</button>
+        <button class="admin-tab" data-tab="movies">Movies</button>
+        <button class="admin-tab" data-tab="theatres">Theatres</button>
+        <button class="admin-tab" data-tab="cities">Cities</button>
+        <button class="admin-tab" data-tab="shows">Shows</button>
+        <button class="admin-tab" data-tab="snacks">Snacks</button>
+        <button class="admin-tab" data-tab="users">Users</button>
+        <button class="admin-tab" data-tab="bookings">Bookings</button>
+        <button class="admin-tab" data-tab="database">Database</button>
+      </div>
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <div class="admin-section" id="section-dashboard">
+        <h3 class="admin-section-title">Dashboard Overview</h3>
+        <div class="stat-grid" id="statGrid"></div>
+
+        <h3 class="admin-section-title">Recent Bookings</h3>
+        <table class="admin-table">
+          <thead><tr><th>Poster</th><th>Booking ID</th><th>User</th><th>Movie</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="recentBookingsBody"></tbody>
+        </table>
+
+        <h3 class="admin-section-title" style="margin-top:25px;">Bookings per Movie</h3>
+        <table class="admin-table">
+          <thead><tr><th>Poster</th><th>Movie</th><th>Confirmed Bookings</th><th>Seats Sold</th><th>Revenue</th></tr></thead>
+          <tbody id="moviePerformanceBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== MOVIES ===================== -->
+      <div class="admin-section" id="section-movies" style="display:none;">
+        <h3 class="admin-section-title" id="movieFormTitle">Add New Movie</h3>
+        <form id="movieForm" class="admin-form">
+          <input type="hidden" id="movieId">
+          <div class="form-grid">
+            <div class="form-group"><label>Title</label><input type="text" id="movieTitle" required></div>
+            <div class="form-group"><label>Category</label>
+              <select id="movieCategory" required>
+                <option value="Movie">Movie</option>
+                <option value="Film">Film</option>
+                <option value="Web Series">Web Series</option>
+                <option value="Drama">Drama</option>
+                <option value="Anime">Anime</option>
+                <option value="Shows">Shows</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Language</label><input type="text" id="movieLanguage" required></div>
+            <div class="form-group"><label>Genre</label><input type="text" id="movieGenre" placeholder="e.g. Action, Drama" required></div>
+            <div class="form-group"><label>Certificate</label><input type="text" id="movieCertificate" placeholder="U / UA / A / To be announced" required></div>
+            <div class="form-group"><label>Release Date</label><input type="text" id="movieReleaseDate" placeholder="e.g. 20 Nov 2026 or To be announced" required></div>
+            <div class="form-group"><label>Duration (minutes, leave blank if not announced)</label><input type="number" id="movieDuration" min="1"></div>
+            <div class="form-group"><label>Poster Image Path</label><input type="text" id="moviePoster" placeholder="images/poster-example.svg" required></div>
+            <div class="form-group"><label>Director</label><input type="text" id="movieDirector" required></div>
+          </div>
+          <div class="form-group"><label>Cast</label><input type="text" id="movieCast" required></div>
+          <div class="form-group"><label>Synopsis</label><textarea id="movieSynopsis" rows="3" required></textarea></div>
+          <button type="submit" class="btn" id="movieSubmitBtn">Add Movie</button>
+          <button type="button" class="btn btn-outline" id="movieCancelBtn" style="display:none;">Cancel Edit</button>
+        </form>
+
+        <table class="admin-table">
+          <thead><tr><th>Poster</th><th>Title</th><th>Category</th><th>Language</th><th>Genre</th><th>Release Date</th><th>Actions</th></tr></thead>
+          <tbody id="moviesTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== THEATRES ===================== -->
+      <div class="admin-section" id="section-theatres" style="display:none;">
+        <h3 class="admin-section-title" id="theatreFormTitle">Add New Theatre</h3>
+        <form id="theatreForm" class="admin-form">
+          <input type="hidden" id="theatreId">
+          <div class="form-grid">
+            <div class="form-group"><label>Name</label><input type="text" id="theatreName" required></div>
+            <div class="form-group"><label>City</label><select id="theatreCity" required></select></div>
+            <div class="form-group"><label>Location / Address</label><input type="text" id="theatreLocation" required></div>
+            <div class="form-group"><label>Image Path</label><input type="text" id="theatreImage" placeholder="images/cinema1.svg" required></div>
+          </div>
+          <button type="submit" class="btn" id="theatreSubmitBtn">Add Theatre</button>
+          <button type="button" class="btn btn-outline" id="theatreCancelBtn" style="display:none;">Cancel Edit</button>
+        </form>
+
+        <table class="admin-table">
+          <thead><tr><th>Image</th><th>Name</th><th>City</th><th>Location</th><th>Actions</th></tr></thead>
+          <tbody id="theatresTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== CITIES ===================== -->
+      <div class="admin-section" id="section-cities" style="display:none;">
+        <h3 class="admin-section-title" id="cityFormTitle">Add New City</h3>
+        <form id="cityForm" class="admin-form">
+          <input type="hidden" id="cityId">
+          <div class="form-group"><label>City Name</label><input type="text" id="cityName" required></div>
+          <button type="submit" class="btn" id="citySubmitBtn">Add City</button>
+          <button type="button" class="btn btn-outline" id="cityCancelBtn" style="display:none;">Cancel Edit</button>
+        </form>
+
+        <table class="admin-table">
+          <thead><tr><th>City Name</th><th>Theatres</th><th>Actions</th></tr></thead>
+          <tbody id="citiesTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== SHOWS ===================== -->
+      <div class="admin-section" id="section-shows" style="display:none;">
+        <h3 class="admin-section-title" id="showFormTitle">Add New Show</h3>
+        <form id="showForm" class="admin-form">
+          <input type="hidden" id="showId">
+          <div class="form-grid">
+            <div class="form-group"><label>Movie</label><select id="showMovie" required></select></div>
+            <div class="form-group"><label>Theatre</label><select id="showTheatre" required></select></div>
+            <div class="form-group"><label>Date</label><input type="date" id="showDate" required></div>
+            <div class="form-group"><label>Time</label><input type="text" id="showTime" placeholder="e.g. 06:00 PM" required></div>
+            <div class="form-group"><label>Screen</label><input type="text" id="showScreen" placeholder="e.g. Screen 1" required></div>
+            <div class="form-group"><label>Base Price (₹)</label><input type="number" id="showPrice" min="1" required></div>
+          </div>
+          <button type="submit" class="btn" id="showSubmitBtn">Add Show</button>
+          <button type="button" class="btn btn-outline" id="showCancelBtn" style="display:none;">Cancel Edit</button>
+        </form>
+
+        <table class="admin-table">
+          <thead><tr><th>Poster</th><th>Movie</th><th>Theatre</th><th>Date</th><th>Time</th><th>Price</th><th>Booked Seats</th><th>Actions</th></tr></thead>
+          <tbody id="showsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== SNACKS ===================== -->
+      <div class="admin-section" id="section-snacks" style="display:none;">
+        <h3 class="admin-section-title" id="snackFormTitle">Add New Snack</h3>
+        <form id="snackForm" class="admin-form">
+          <input type="hidden" id="snackId">
+          <div class="form-grid">
+            <div class="form-group"><label>Name</label><input type="text" id="snackName" required></div>
+            <div class="form-group"><label>Price (₹)</label><input type="number" id="snackPrice" min="1" required></div>
+            <div class="form-group"><label>Icon Image Path</label><input type="text" id="snackImage" placeholder="images/snack-popcorn.svg" required></div>
+          </div>
+          <button type="submit" class="btn" id="snackSubmitBtn">Add Snack</button>
+          <button type="button" class="btn btn-outline" id="snackCancelBtn" style="display:none;">Cancel Edit</button>
+        </form>
+
+        <table class="admin-table">
+          <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Actions</th></tr></thead>
+          <tbody id="snacksTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== USERS ===================== -->
+      <div class="admin-section" id="section-users" style="display:none;">
+        <h3 class="admin-section-title">Registered Users</h3>
+        <p style="color:#666; margin-bottom:10px;">Passwords are never shown here for security reasons.</p>
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Actions</th></tr></thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== BOOKINGS ===================== -->
+      <div class="admin-section" id="section-bookings" style="display:none;">
+        <h3 class="admin-section-title">All Bookings</h3>
+        <table class="admin-table">
+          <thead><tr><th>Poster</th><th>Booking ID</th><th>User</th><th>Movie</th><th>Theatre</th><th>Date/Time</th><th>Seats</th><th>Amount</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="bookingsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===================== DATABASE VIEWER ===================== -->
+      <div class="admin-section" id="section-database" style="display:none;">
+        <h3 class="admin-section-title">Raw Database Viewer</h3>
+        <p style="color:#666; margin-bottom:15px;">
+          This is exactly what is saved in the browser's <code>localStorage</code> right now -
+          the real "database" behind this project. Every add, edit or delete you do anywhere
+          in this Admin Panel updates one of these keys instantly. Refresh the page (or close
+          and reopen the browser) and the data below is still here, proving it has actually
+          been saved and not just shown on screen.
+        </p>
+        <p style="color:#666; margin-bottom:15px;">
+          You can also see these same keys directly in the browser: open Developer Tools (F12),
+          go to the <strong>Application</strong> tab, then <strong>Local Storage</strong> on the
+          left, and select this site.
+        </p>
+        <button class="btn btn-outline btn-small" id="refreshDbBtn">Refresh View</button>
+        <button class="btn btn-small" id="downloadDbBtn">Download Full Database as JSON File</button>
+        <div id="databaseView" class="mt-20"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>CineShow</h4>
+        <p>Book movie tickets online in Mathura, Agra, Delhi NCR and Noida. Pick a city, choose a movie, select your seats and enjoy the show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinemas.html">Cinemas</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CineShow. College mini project - made for learning purposes.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

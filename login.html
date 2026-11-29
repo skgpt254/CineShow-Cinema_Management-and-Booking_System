@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | CineShow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Cine<span>Show</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinemas.html">Cinemas</a></li>
+        <li><a href="my-bookings.html">My Bookings</a></li>
+        <li><a href="admin.html" id="adminLink" style="display:none;">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <select id="citySelect" class="city-select" title="Select your city"></select>
+        <span id="userGreeting"></span>
+        <a href="login.html" id="loginLink" class="btn btn-small btn-outline">Login</a>
+        <a href="#" id="logoutLink" class="btn btn-small btn-outline" onclick="logoutUser()" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="form-box">
+    <h2>Login</h2>
+    <div class="form-group">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" placeholder="demo@cineshow.com">
+    </div>
+    <div class="form-group">
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Demo@123">
+    </div>
+    <button class="btn btn-block" id="loginBtn">Login</button>
+    <p id="loginMsg" class="form-msg"></p>
+    <p class="form-footer-text"><a href="forgot-password.html">Forgot your password?</a></p>
+    <p class="form-footer-text">New here? <a href="signup.html">Create an account</a></p>
+    <p class="form-footer-text" style="color:#999; font-size:12px;">
+      Demo user - email: demo@cineshow.com / password: Demo@123<br>
+      Demo admin - email: admin@cineshow.com / password: Admin@123
+    </p>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>CineShow</h4>
+        <p>Book movie tickets online in Mathura, Agra, Delhi NCR and Noida. Pick a city, choose a movie, select your seats and enjoy the show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinemas.html">Cinemas</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CineShow. College mini project - made for learning purposes.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
