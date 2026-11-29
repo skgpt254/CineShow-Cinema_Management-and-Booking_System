@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment | CineShow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Cine<span>Show</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinemas.html">Cinemas</a></li>
+        <li><a href="my-bookings.html">My Bookings</a></li>
+        <li><a href="admin.html" id="adminLink" style="display:none;">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <select id="citySelect" class="city-select" title="Select your city"></select>
+        <span id="userGreeting"></span>
+        <a href="login.html" id="loginLink" class="btn btn-small btn-outline">Login</a>
+        <a href="#" id="logoutLink" class="btn btn-small btn-outline" onclick="logoutUser()" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="selected-movie-strip" id="payMovieStrip"></div>
+
+      <h2 class="section-title">Add Snacks (Optional)</h2>
+      <p style="margin-bottom:15px; color:#666;">
+        Nothing is added by default - only pick what you want, and use + / - to change the quantity.
+      </p>
+      <div id="snackList"></div>
+
+      <h2 class="section-title mt-20">Choose Payment Method</h2>
+      <div class="payment-method-tabs">
+        <label class="payment-method-tab">
+          <input type="radio" name="paymentMethod" value="upi" checked> UPI
+        </label>
+        <label class="payment-method-tab">
+          <input type="radio" name="paymentMethod" value="card"> Debit / Credit Card
+        </label>
+        <label class="payment-method-tab">
+          <input type="radio" name="paymentMethod" value="netbanking"> Net Banking
+        </label>
+      </div>
+
+      <!-- UPI form -->
+      <div class="form-box payment-form" id="upiForm" style="margin:0 0 25px 0; max-width:100%;">
+        <div class="form-group">
+          <label for="upiId">UPI ID</label>
+          <input type="text" id="upiId" placeholder="yourname@okhdfc">
+        </div>
+      </div>
+
+      <!-- Card form -->
+      <div class="form-box payment-form" id="cardForm" style="display:none; margin:0 0 25px 0; max-width:100%;">
+        <div class="form-group">
+          <label for="cardName">Name on Card</label>
+          <input type="text" id="cardName" placeholder="e.g. Sandesh Gupta">
+        </div>
+        <div class="form-group">
+          <label for="cardNumber">Card Number</label>
+          <input type="text" id="cardNumber" maxlength="16" placeholder="16 digit demo card number">
+        </div>
+        <div class="form-group">
+          <label for="cardExpiry">Expiry (MM/YY)</label>
+          <input type="text" id="cardExpiry" maxlength="5" placeholder="12/28">
+        </div>
+        <div class="form-group">
+          <label for="cardCvv">CVV</label>
+          <input type="password" id="cardCvv" maxlength="3" placeholder="3 digit code">
+        </div>
+      </div>
+
+      <!-- Net banking form -->
+      <div class="form-box payment-form" id="netbankingForm" style="display:none; margin:0 0 25px 0; max-width:100%;">
+        <div class="form-group">
+          <label for="bankSelect">Select Bank</label>
+          <select id="bankSelect">
+            <option value="">-- Choose your bank --</option>
+            <option value="SBI">State Bank of India</option>
+            <option value="HDFC">HDFC Bank</option>
+            <option value="ICICI">ICICI Bank</option>
+            <option value="AXIS">Axis Bank</option>
+            <option value="PNB">Punjab National Bank</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="accountNumber">Account Number</label>
+          <input type="text" id="accountNumber" placeholder="9 to 18 digit account number">
+        </div>
+      </div>
+
+      <p id="paymentMsg" class="form-msg error"></p>
+
+      <div class="summary-box">
+        <h3 style="margin-bottom:10px;">Order Summary</h3>
+        <div class="summary-row">
+          <span>Seats</span>
+          <span id="sumSeats"></span>
+        </div>
+        <div class="summary-row">
+          <span>Seat Price</span>
+          <span id="sumSeatPrice">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Snacks</span>
+          <span id="sumSnackPrice">₹0</span>
+        </div>
+        <div class="summary-total">
+          <span>Grand Total</span>
+          <span id="sumGrandTotal">₹0</span>
+        </div>
+        <button class="btn btn-block mt-20" id="payNowBtn">Pay Now</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>CineShow</h4>
+        <p>Book movie tickets online in Mathura, Agra, Delhi NCR and Noida. Pick a city, choose a movie, select your seats and enjoy the show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinemas.html">Cinemas</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CineShow. College mini project - made for learning purposes.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>
