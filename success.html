@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmed | CineShow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Cine<span>Show</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinemas.html">Cinemas</a></li>
+        <li><a href="my-bookings.html">My Bookings</a></li>
+        <li><a href="admin.html" id="adminLink" style="display:none;">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <select id="citySelect" class="city-select" title="Select your city"></select>
+        <span id="userGreeting"></span>
+        <a href="login.html" id="loginLink" class="btn btn-small btn-outline">Login</a>
+        <a href="#" id="logoutLink" class="btn btn-small btn-outline" onclick="logoutUser()" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="success-box">
+        <img src="images/check-icon.svg" class="success-icon" alt="Success">
+        <h1>Booking Confirmed!</h1>
+        <p>Your tickets have been booked successfully. Enjoy the show!</p>
+      </div>
+
+      <div class="summary-box" id="bookingSummary"></div>
+
+      <div class="text-center mt-20 no-print">
+        <button class="btn" onclick="window.print()">Print Ticket</button>
+        <a href="my-bookings.html" class="btn">View My Bookings</a>
+        <a href="index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>CineShow</h4>
+        <p>Book movie tickets online in Mathura, Agra, Delhi NCR and Noida. Pick a city, choose a movie, select your seats and enjoy the show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinemas.html">Cinemas</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CineShow. College mini project - made for learning purposes.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/success.js"></script>
+</body>
+</html>

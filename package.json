@@ -1,0 +1,11 @@
+{
+  "name": "cineshow-backend",
+  "version": "1.0.0",
+  "description": "JSON Server REST backend for the CineShow booking project. Run 'npm install' once, then 'npm start' to start the backend before opening any .html page.",
+  "scripts": {
+    "start": "json-server --watch db.json --static . --port 3000"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}
