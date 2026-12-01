@@ -1,0 +1,1003 @@
+/* ===========================================
+   CineShow - main stylesheet
+   (basic CSS, written while learning flexbox & grid)
+=========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f7;
+  color: #222;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ---------- Header / Navbar ---------- */
+.navbar {
+  background-color: #1b1b23;
+  color: #fff;
+  padding: 15px 0;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.logo span {
+  color: #e50914;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #ddd;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #e50914;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#userGreeting {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 5px;
+  background-color: #e50914;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #b80710;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid #e50914;
+  color: #e50914;
+}
+
+.btn-outline:hover {
+  background-color: #e50914;
+  color: #fff;
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+  text-align: center;
+}
+
+.btn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ---------- Hero section ---------- */
+.hero {
+  background-color: #1b1b23;
+  color: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* ---------- Section headings ---------- */
+.section {
+  padding: 40px 0;
+}
+
+.section-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  border-left: 5px solid #e50914;
+  padding-left: 10px;
+}
+
+/* ---------- Movie grid / cards ---------- */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background-color: #ddd;
+}
+
+.movie-card-body {
+  padding: 12px;
+}
+
+.movie-card-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.movie-card-meta {
+  font-size: 13px;
+  color: #777;
+}
+
+.release-badge {
+  display: inline-block;
+  background-color: #28a745;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* ---------- Filters bar (movies page) ---------- */
+.filter-bar {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* ---------- Movie details page ---------- */
+.movie-details-box {
+  display: flex;
+  gap: 30px;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.movie-details-box .movie-poster {
+  width: 260px;
+  height: 380px;
+  border-radius: 6px;
+}
+
+.movie-info h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.movie-info p {
+  margin-bottom: 8px;
+}
+
+.movie-info .label {
+  font-weight: bold;
+}
+
+/* ---------- Booking page (theatre / date / time) ---------- */
+.selected-movie-strip {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.selected-movie-strip img {
+  width: 60px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.date-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.date-tab {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.date-tab.active {
+  background-color: #e50914;
+  color: #fff;
+  border-color: #e50914;
+}
+
+.theatre-block {
+  background-color: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.theatre-block h3 {
+  margin-bottom: 4px;
+}
+
+.theatre-location {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.showtime-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.showtime-btn {
+  border: 1px solid #28a745;
+  color: #28a745;
+  background-color: #fff;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.showtime-btn:hover {
+  background-color: #28a745;
+  color: #fff;
+}
+
+/* ---------- Seat selection page ---------- */
+.screen-wrap {
+  text-align: center;
+  margin: 10px 0 35px 0;
+}
+
+.screen-curve {
+  width: 80%;
+  max-width: 500px;
+  height: 14px;
+  margin: 0 auto 8px auto;
+  background: linear-gradient(to bottom, #ccc, #eee);
+  border-radius: 50% / 100%;
+}
+
+.screen-label {
+  color: #999;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-label {
+  width: 18px;
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+}
+
+.seat-block {
+  display: flex;
+  gap: 6px;
+}
+
+.seat-aisle-gap {
+  width: 20px;
+}
+
+.seat {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px 5px 8px 8px;
+  border: 1px solid #bbb;
+  background-color: #e4e7eb;
+  font-size: 10px;
+  text-align: center;
+  line-height: 26px;
+  cursor: pointer;
+}
+
+.seat.silver {
+  border-color: #9aa3ad;
+}
+
+.seat.gold {
+  border-color: #d8a93a;
+  background-color: #fbf1da;
+}
+
+.seat.premium {
+  border-color: #7a4fd1;
+  background-color: #ede4fb;
+}
+
+.seat.selected {
+  background-color: #e50914 !important;
+  border-color: #b80710 !important;
+  color: #fff;
+}
+
+.seat.booked {
+  background-color: #9a9a9a !important;
+  border-color: #777 !important;
+  cursor: not-allowed;
+  color: #eee;
+}
+
+.seat-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.seat-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.category-price-list {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 25px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.category-price-list span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Summary box (seats / payment / success) ---------- */
+.summary-box {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+  border-top: 1px dashed #ccc;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+/* ---------- Snacks selection (payment page) ---------- */
+.snack-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.snack-item .snack-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+}
+
+.snack-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.snack-name {
+  font-weight: bold;
+}
+
+.snack-price {
+  color: #777;
+  font-size: 13px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #f1f1f1;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qty-value {
+  min-width: 18px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ---------- Forms (login / signup) ---------- */
+.form-box {
+  background-color: #fff;
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.form-box h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.form-msg {
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.form-msg.error {
+  color: #e50914;
+}
+
+.form-msg.success {
+  color: #28a745;
+}
+
+.form-footer-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* ---------- Booking history card (my bookings) ---------- */
+.booking-card {
+  background-color: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.booking-card-id {
+  color: #777;
+  font-size: 13px;
+}
+
+/* ---------- Success page ---------- */
+.success-box {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px auto;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: #1b1b23;
+  color: #aaa;
+  margin-top: 40px;
+  padding-top: 35px;
+  font-size: 14px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 30px;
+  padding-bottom: 25px;
+}
+
+.footer-col h4 {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col a:hover {
+  color: #e50914;
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 13px;
+}
+
+/* ---------- Misc helpers ---------- */
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #888;
+  padding: 40px 0;
+}
+
+/* ---------- City selector (navbar) ---------- */
+.city-select {
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background-color: #2a2a35;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ---------- Payment method tabs ---------- */
+.payment-method-tabs {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.payment-method-tab {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Admin panel ---------- */
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0 25px 0;
+}
+
+.admin-tab {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-tab.active {
+  background-color: #1b1b23;
+  color: #fff;
+  border-color: #1b1b23;
+}
+
+.admin-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;   /* wide tables scroll sideways instead of breaking the page */
+}
+
+.admin-section-title {
+  margin-bottom: 15px;
+}
+
+.admin-form {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #ccc;
+}
+
+.admin-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+  background-color: #f1f1f1;
+}
+
+.admin-table td button {
+  margin-right: 6px;
+}
+
+.admin-thumb {
+  width: 40px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* ---------- Database viewer (admin) ---------- */
+.db-collection {
+  margin-bottom: 20px;
+}
+
+.db-collection h4 {
+  margin-bottom: 8px;
+}
+
+.db-key {
+  font-size: 12px;
+  color: #777;
+  font-weight: normal;
+}
+
+.db-count {
+  font-size: 12px;
+  color: #999;
+  font-weight: normal;
+}
+
+.db-json {
+  background-color: #1b1b23;
+  color: #d6d6e0;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 12px;
+  overflow-x: auto;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#downloadDbBtn {
+  margin-left: 10px;
+}
+
+/* ---------- Static pages (about, faq, terms ...) ---------- */
+.page-header {
+  background-color: #1b1b23;
+  color: #fff;
+  padding: 35px 0;
+  text-align: center;
+}
+
+.page-header p {
+  color: #ccc;
+}
+
+.page-content {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 8px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-content h3 {
+  margin: 20px 0 8px 0;
+}
+
+.page-content p,
+.page-content li {
+  margin-bottom: 8px;
+}
+
+.page-content ul {
+  list-style: disc;
+  margin-left: 22px;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.info-card {
+  background-color: #f4f4f7;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.info-card h4 {
+  margin-bottom: 6px;
+}
+
+details {
+  background-color: #f4f4f7;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details p {
+  margin-top: 8px;
+}
+
+/* ---------- Cinema cards (cinemas page + booking page) ---------- */
+.cinema-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.cinema-photo {
+  width: 160px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #ddd;
+  flex-shrink: 0;
+}
+
+.cinema-info {
+  flex: 1;
+}
+
+.cinema-movies {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.cinema-movie {
+  width: 80px;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.cinema-movie img {
+  width: 80px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 3px;
+}
+
+#userGreeting a {
+  color: #ddd;
+  text-decoration: underline;
+}
+
+#userGreeting a:hover {
+  color: #e50914;
+}
+
+/* ---------- Admin dashboard cards ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background-color: #f4f4f7;
+  border-left: 5px solid #e50914;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.stat-number {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #777;
+}
+
+.booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.badge-cancelled {
+  background-color: #999;
+}
+
+@media print {
+  .navbar, footer, .no-print {
+    display: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .cinema-card {
+    flex-direction: column;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .movie-details-box {
+    flex-direction: column;
+  }
+  .seat {
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+  }
+}
